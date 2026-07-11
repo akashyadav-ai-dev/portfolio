@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="AI Transcription platform cover art">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1b1b"/>
+      <stop offset="1" stop-color="#363636"/>
+    </linearGradient>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg2)"/>
+  <rect width="600" height="600" fill="url(#grid2)"/>
+  <g fill="#ededed" fill-opacity="0.8">
+    <rect x="150" y="222" width="14" height="80" rx="7"/>
+    <rect x="186" y="182" width="14" height="160" rx="7"/>
+    <rect x="222" y="142" width="14" height="240" rx="7"/>
+    <rect x="258" y="202" width="14" height="120" rx="7"/>
+    <rect x="294" y="162" width="14" height="200" rx="7"/>
+    <rect x="330" y="232" width="14" height="60" rx="7"/>
+    <rect x="366" y="182" width="14" height="160" rx="7"/>
+    <rect x="402" y="212" width="14" height="100" rx="7"/>
+    <rect x="438" y="242" width="14" height="40" rx="7"/>
+  </g>
+  <text x="48" y="80" font-family="monospace" font-size="26" fill="#bdbdbd">02</text>
+  <text x="48" y="500" font-family="sans-serif" font-size="34" font-weight="700" fill="#f4f4f4">AI Transcription</text>
+  <text x="48" y="540" font-family="sans-serif" font-size="22" fill="#9a9a9a">Trilogy � Whisper � 6 repos</text>
+</svg>

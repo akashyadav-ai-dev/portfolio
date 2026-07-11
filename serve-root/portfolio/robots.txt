@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://akashyadav-ai-dev.github.io/portfolio/sitemap.xml
