@@ -1,11 +1,11 @@
 # Graph Report - portfolio  (2026-07-11)
 
 ## Corpus Check
-- 64 files · ~450,153 words
+- 64 files · ~450,309 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1425 nodes · 3663 edges · 83 communities (65 shown, 18 thin omitted)
+- 1428 nodes · 3669 edges · 81 communities (64 shown, 17 thin omitted)
 - Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 474 edges (avg confidence: 0.52)
 - Token cost: 0 input · 0 output
 
@@ -89,8 +89,6 @@
 - postcss.config.mjs
 - s0
 - next-themes
-- sonner
-- tw-animate-css
 - E
 
 ## God Nodes (most connected - your core abstractions)
@@ -112,15 +110,15 @@
   components/theme-provider.tsx → package.json
 - `ck()` --references--> `css`  [EXTRACTED]
   serve-root/portfolio/_next/static/chunks/073ut1505677p.js → components.json
+- `LoadingScreen()` --references--> `react`  [EXTRACTED]
+  components/loading-screen.tsx → package.json
 - `ProjectFeaturedBadge()` --calls--> `cn()`  [EXTRACTED]
   components/project-detail.tsx → lib/utils.ts
-- `ProjectCover()` --references--> `react`  [EXTRACTED]
-  components/project-detail.tsx → package.json
 
 ## Import Cycles
 - None detected.
 
-## Communities (83 total, 18 thin omitted)
+## Communities (81 total, 17 thin omitted)
 
 ### Community 0 - "0tszvp5wpnn-t.js"
 Cohesion: 0.11
@@ -131,48 +129,48 @@ Cohesion: 0.08
 Nodes (28): _(), a(), b(), c, clear(), constructor(), d(), delete() (+20 more)
 
 ### Community 2 - "i"
-Cohesion: 0.16
-Nodes (44): _(), a(), b(), c(), ca(), cl(), cr(), cw() (+36 more)
+Cohesion: 0.13
+Nodes (51): _(), a(), b(), c(), ca(), cl(), cr(), cw() (+43 more)
 
 ### Community 3 - ".compute"
-Cohesion: 0.07
-Nodes (43): addTo(), axisIntent(), cancel(), clean(), computeMovement(), enter(), gestureEnd(), gestureMove() (+35 more)
+Cohesion: 0.08
+Nodes (37): addTo(), cancel(), enter(), gestureEnd(), gestureMove(), gestureStart(), init(), keyDown() (+29 more)
 
 ### Community 4 - "0goferkvznymz.js"
 Cohesion: 0.23
 Nodes (49): $(), A(), b(), c(), d(), E(), ea(), eb() (+41 more)
 
 ### Community 5 - "07_ub3d0aylk3.js"
-Cohesion: 0.07
-Nodes (34): o7(), r8(), tK(), e0(), e4(), e6(), e8(), eI() (+26 more)
+Cohesion: 0.08
+Nodes (19): axisIntent(), clean(), computeMovement(), eI(), eP(), nn(), nr(), nt() (+11 more)
 
 ### Community 6 - "a"
 Cohesion: 0.10
-Nodes (32): aA(), aF(), aj(), aU(), az(), e2(), eH(), fa() (+24 more)
+Nodes (31): aH(), az(), cc(), cf(), eH(), ej(), el(), eo() (+23 more)
 
 ### Community 7 - "u"
-Cohesion: 0.07
-Nodes (42): a0(), a2(), a8(), aD(), ag(), aI(), aM(), aP() (+34 more)
+Cohesion: 0.08
+Nodes (39): a0(), a2(), a8(), aD(), ag(), aI(), aM(), aP() (+31 more)
 
 ### Community 8 - "iu"
-Cohesion: 0.07
-Nodes (58): ab(), aC(), aH(), ak(), aS(), aT(), aw(), ax() (+50 more)
+Cohesion: 0.09
+Nodes (45): ab(), ak(), aw(), ax(), ay(), cd(), ck(), cQ() (+37 more)
 
 ### Community 9 - "cn"
 Cohesion: 0.09
 Nodes (25): ICON_BY_HINT, ICON_BY_TITLE, ProjectCover(), Avatar(), AvatarBadge(), AvatarFallback(), AvatarGroup(), AvatarGroupCount() (+17 more)
 
 ### Community 10 - "eD"
-Cohesion: 0.14
-Nodes (11): bind(), e3(), eb(), eD, ee(), ef(), onKeyDown(), pointerClick() (+3 more)
+Cohesion: 0.09
+Nodes (35): ta(), after(), b(), bind(), e(), e1(), e2(), e3() (+27 more)
 
 ### Community 11 - "p"
 Cohesion: 0.06
 Nodes (3): d(), p, u()
 
 ### Community 12 - "rs"
-Cohesion: 0.20
-Nodes (23): rl(), b(), before(), bounds(), c(), d(), ek(), eo() (+15 more)
+Cohesion: 0.14
+Nodes (20): before(), bounds(), c(), d(), ek(), eo(), ew(), f() (+12 more)
 
 ### Community 13 - "compilerOptions"
 Cohesion: 0.06
@@ -180,35 +178,35 @@ Nodes (31): ./*, dom, dom.iterable, esnext, **/*.mts, next.config.ts, .next/dev/
 
 ### Community 14 - "e"
 Cohesion: 0.09
-Nodes (12): computeOffset(), constructor(), eC(), el, get(), J(), m(), onPointerLeave() (+4 more)
+Nodes (11): computeOffset(), constructor(), eC(), el, get(), J(), m(), onPointerLeave() (+3 more)
 
 ### Community 16 - "fn"
-Cohesion: 0.12
-Nodes (23): c2(), c5(), c6(), c7(), c8(), c9(), e4(), e6() (+15 more)
+Cohesion: 0.09
+Nodes (36): c2(), c5(), c6(), c7(), c8(), c9(), e2(), e4() (+28 more)
 
 ### Community 17 - "sh"
-Cohesion: 0.11
-Nodes (38): ae(), al(), an(), ar(), cj(), cs(), ea(), ei() (+30 more)
+Cohesion: 0.13
+Nodes (35): ae(), ar(), ea(), ei(), eM(), eR(), ig(), im() (+27 more)
 
 ### Community 18 - "08jm39pk-bbxq.js"
 Cohesion: 0.25
 Nodes (20): a(), b, c(), d(), f(), h(), i(), l() (+12 more)
 
 ### Community 19 - "073ut1505677p.js"
-Cohesion: 0.07
-Nodes (18): aQ(), cI(), cn(), co(), ct(), cU(), e7(), e9() (+10 more)
+Cohesion: 0.06
+Nodes (20): aQ(), cI(), cn(), co(), cP(), ct(), cU(), e7() (+12 more)
 
 ### Community 20 - "components.json"
 Cohesion: 0.09
 Nodes (22): aliases, components, hooks, lib, ui, utils, iconLibrary, menuAccent (+14 more)
 
 ### Community 21 - "projects.tsx"
-Cohesion: 0.15
-Nodes (14): LightRays, LoadingScreen(), getProjectIcon(), ProjectDetailBody(), ProjectDetailDialog(), Carousel(), CarouselItem, CarouselProps (+6 more)
+Cohesion: 0.27
+Nodes (8): Carousel(), CarouselItem, CarouselProps, Experience(), EXPERIENCE_ANCHORS, scrollToExperienceAnchor(), experiencesWithProjects, Project
 
 ### Community 22 - "ui"
 Cohesion: 0.18
-Nodes (22): cE(), cP(), i3(), ib(), ih(), ij(), iQ(), is() (+14 more)
+Nodes (21): cE(), i3(), ib(), ih(), ij(), iQ(), is(), iv() (+13 more)
 
 ### Community 23 - "b"
 Cohesion: 0.06
@@ -224,7 +222,7 @@ Nodes (17): d(), f(), g(), get(), h(), loadWebAssembly(), loadWebAssemblyModule(
 
 ### Community 26 - "profile.ts"
 Cohesion: 0.09
-Nodes (18): size, GitHubIcon(), LinkedInIcon(), Contact(), SiteFooter(), Certification, certifications, Education (+10 more)
+Nodes (19): size, GitHubIcon(), LinkedInIcon(), Contact(), SiteFooter(), Certification, certifications, Education (+11 more)
 
 ### Community 27 - "DomeGallery.tsx"
 Cohesion: 0.09
@@ -235,8 +233,8 @@ Cohesion: 0.10
 Nodes (21): eslint, eslint-config-next, devDependencies, eslint, eslint-config-next, prettier, prettier-plugin-tailwindcss, tailwindcss (+13 more)
 
 ### Community 29 - "Z"
-Cohesion: 0.18
-Nodes (17): e(), e1(), e2(), e7(), e9(), onClick(), onMouseDown(), onPointerDown() (+9 more)
+Cohesion: 0.22
+Nodes (10): a1(), a3(), a6(), aA(), aC(), aF(), aj(), aS() (+2 more)
 
 ### Community 30 - "0u0of7-3.87pe.js"
 Cohesion: 0.12
@@ -244,7 +242,7 @@ Nodes (7): a(), c(), f(), l(), q(), V(), Y()
 
 ### Community 31 - "dependencies"
 Cohesion: 0.11
-Nodes (19): @base-ui/react, class-variance-authority, clsx, gsap, motion, next, dependencies, @base-ui/react (+11 more)
+Nodes (19): class-variance-authority, gsap, motion, next, next-themes, dependencies, class-variance-authority, gsap (+11 more)
 
 ### Community 32 - "01xlw8hd842-c.js"
 Cohesion: 0.13
@@ -255,8 +253,8 @@ Cohesion: 0.31
 Nodes (18): a(), c(), f(), i(), l(), m(), n(), o() (+10 more)
 
 ### Community 35 - "skills.tsx"
-Cohesion: 0.17
-Nodes (17): Reveal(), RevealProps, SectionHeading(), SectionHeadingProps, About(), Education(), Marquee(), proofPoints (+9 more)
+Cohesion: 0.31
+Nodes (10): Reveal(), RevealProps, SectionHeading(), SectionHeadingProps, icons, Card(), CardContent(), CardDescription() (+2 more)
 
 ### Community 36 - "03~yq9q893hmn.js"
 Cohesion: 0.22
@@ -267,24 +265,24 @@ Cohesion: 0.22
 Nodes (8): CardNav(), CardNavItem, CardNavLink, CardNavProps, navCards, ThemeToggle(), Button(), buttonVariants
 
 ### Community 40 - "_"
-Cohesion: 0.22
-Nodes (12): ProjectFeaturedBadge(), coverTile(), DomeWork, domeWorks, escapeXml(), Projects(), sortedProjects, truncateLine() (+4 more)
+Cohesion: 0.15
+Nodes (18): getProjectIcon(), ProjectDetailBody(), ProjectDetailDialog(), ProjectFeaturedBadge(), ExperienceCard(), coverTile(), DomeWork, domeWorks (+10 more)
 
 ### Community 41 - "J"
 Cohesion: 0.40
 Nodes (4): _(), A(), k(), S()
 
 ### Community 42 - "a4"
-Cohesion: 0.20
-Nodes (10): a1(), a3(), a4(), a5(), a6(), a7(), a9(), av() (+2 more)
+Cohesion: 0.17
+Nodes (12): a4(), a5(), a7(), a9(), av(), nU(), nY(), ol() (+4 more)
 
 ### Community 43 - "ty"
-Cohesion: 0.24
-Nodes (4): eT(), eY, rr, ty()
+Cohesion: 0.13
+Nodes (18): e0(), e4(), e6(), ej(), eT(), eU(), eV(), eY (+10 more)
 
 ### Community 45 - "nC"
-Cohesion: 0.20
-Nodes (11): e3(), fl(), na(), nC(), nD(), nF(), nI(), nM() (+3 more)
+Cohesion: 0.17
+Nodes (13): e3(), n_(), na(), nC(), nD(), nF(), nI(), nM() (+5 more)
 
 ### Community 46 - "layout.tsx"
 Cohesion: 0.22
@@ -295,16 +293,16 @@ Cohesion: 0.28
 Nodes (8): getAnchorAndDir(), hexToRgb(), LightRays(), LightRaysProps, RaysOrigin, Uniforms, Vec2, Vec3
 
 ### Community 48 - "X"
-Cohesion: 0.21
-Nodes (12): k(), n_(), nb(), nE(), nw(), s4(), s5(), s6() (+4 more)
+Cohesion: 0.29
+Nodes (8): al(), an(), ie(), il(), ir(), o7(), r8(), r7()
 
 ### Community 49 - "aj"
 Cohesion: 0.36
 Nodes (8): g, v, ea(), ee(), en(), er(), et(), j()
 
 ### Community 50 - "t0"
-Cohesion: 0.13
-Nodes (3): after(), t0, t1
+Cohesion: 0.17
+Nodes (3): rp, t0, t5
 
 ### Community 51 - "scripts"
 Cohesion: 0.29
@@ -319,16 +317,12 @@ Cohesion: 0.29
 Nodes (7): cG(), e1(), fb(), fg(), fh(), fm(), fy()
 
 ### Community 54 - "hero.tsx"
-Cohesion: 0.47
-Nodes (3): Hero(), Badge(), badgeVariants
+Cohesion: 0.13
+Nodes (12): LightRays, LoadingScreen(), About(), Education(), Hero(), Marquee(), proofPoints, Publications() (+4 more)
 
 ### Community 55 - "ic"
 Cohesion: 0.33
 Nodes (6): eD(), fc(), fs(), ic(), id(), si()
-
-### Community 56 - "nY"
-Cohesion: 0.40
-Nodes (5): nU(), nY(), ot(), sr(), td()
 
 ### Community 57 - "package.json"
 Cohesion: 0.40
@@ -361,15 +355,15 @@ Nodes (4): s0(), s2(), s3(), sz()
 ## Knowledge Gaps
 - **127 isolated node(s):** `fontSans`, `fontMono`, `metadata`, `personJsonLd`, `size` (+122 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `tW()` connect `07_ub3d0aylk3.js` to `01xlw8hd842-c.js`, `W`, `J`, `eD`, `ty`, `rs`, `p`, `e`, `Z`?**
-  _High betweenness centrality (0.224) - this node is a cross-community bridge._
-- **Why does `em()` connect `DomeGallery.tsx` to `Z`, `rs`, `07_ub3d0aylk3.js`?**
-  _High betweenness centrality (0.179) - this node is a cross-community bridge._
+- **Why does `tW()` connect `ty` to `01xlw8hd842-c.js`, `07_ub3d0aylk3.js`, `W`, `J`, `eD`, `p`, `rs`, `e`, `073ut1505677p.js`?**
+  _High betweenness centrality (0.212) - this node is a cross-community bridge._
+- **Why does `em()` connect `DomeGallery.tsx` to `eD`, `rs`, `07_ub3d0aylk3.js`?**
+  _High betweenness centrality (0.176) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `u()` (e.g. with `a()` and `fk()`) actually correct?**
   _`u()` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 10 inferred relationships involving `iu()` (e.g. with `a()` and `aS()`) actually correct?**

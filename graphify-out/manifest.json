@@ -110,8 +110,8 @@
     "semantic_hash": ""
   },
   "components/sections/projects.tsx": {
-    "mtime": 1783772233.6978352,
-    "ast_hash": "1e1c574842be70815dff130467d81d42",
+    "mtime": 1783775829.0173676,
+    "ast_hash": "dddf23fe13fec70de63d8d94e85aa56b",
     "semantic_hash": ""
   },
   "components/sections/publications.tsx": {
@@ -195,8 +195,8 @@
     "semantic_hash": ""
   },
   "lib/profile.ts": {
-    "mtime": 1783772360.5537841,
-    "ast_hash": "1dda221096a4abf3b254af7f9987d965",
+    "mtime": 1783775822.551694,
+    "ast_hash": "97c380083cdf971295279e326b611c59",
     "semantic_hash": ""
   },
   "lib/utils.ts": {

@@ -216,6 +216,21 @@ export function displayProjects(list: Project[] = projects): Project[] {
   return [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
 }
 
+export const PREVIEW_PROJECTS_PER_ORG = 2
+
+/** Top N projects per experience org, in experience order (flagships first within each org). */
+export function previewProjects(
+  perOrg = PREVIEW_PROJECTS_PER_ORG,
+  list: Project[] = projects
+): Project[] {
+  return experiences.flatMap((exp) =>
+    displayProjects(list.filter((project) => project.org === exp.company)).slice(
+      0,
+      perOrg
+    )
+  )
+}
+
 // Selected work drawn from real, shipped projects across roles.
 // Trilogy flagships lead, followed by the TopCX platform modules and earlier work.
 export const projects: Project[] = [

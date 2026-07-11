@@ -2,11 +2,18 @@
 
 import * as React from "react"
 import { useReducedMotion } from "motion/react"
-import { Maximize2 } from "lucide-react"
+import { Maximize2, ChevronDown } from "lucide-react"
 
-import { displayProjects, projects, type Project } from "@/lib/profile"
+import {
+  displayProjects,
+  previewProjects,
+  PREVIEW_PROJECTS_PER_ORG,
+  projects,
+  type Project,
+} from "@/lib/profile"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { SectionHeading } from "@/components/section-heading"
 import { Reveal } from "@/components/reveal"
 import DomeGallery from "@/components/reactbits/DomeGallery"
@@ -117,6 +124,7 @@ function coverTile(highlightTitle: string, project: Project): string {
 type DomeWork = { highlightTitle: string; project: Project }
 
 const sortedProjects = displayProjects(projects)
+const previewProjectsList = previewProjects(PREVIEW_PROJECTS_PER_ORG)
 
 const domeWorks: DomeWork[] = sortedProjects.flatMap((project) => {
   const highlights = project.highlights ?? []
@@ -149,8 +157,10 @@ export function Projects() {
   const isTabletUp = useMinWidth("(min-width: 640px)")
   const [selected, setSelected] = React.useState<Project | null>(null)
   const [open, setOpen] = React.useState(false)
+  const [showAll, setShowAll] = React.useState(false)
 
-  const visibleProjects = sortedProjects
+  const hasMoreProjects = sortedProjects.length > previewProjectsList.length
+  const visibleProjects = showAll ? sortedProjects : previewProjectsList
 
   const images = React.useMemo(
     () =>
@@ -179,8 +189,8 @@ export function Projects() {
           title="Things I've built and shipped."
           description={
             showDome
-              ? "Every tile in the dome is an individual piece of work shipped across these products. Flagship projects are marked with a star. Drag to explore — or browse the full list below."
-              : "Individual pieces of work shipped across these products. Flagship projects are marked with a star. Tap any card for the full story."
+              ? "Every tile in the dome is an individual piece of work shipped across these products. Below: two standouts per role — read more for the full catalog. Flagships are marked with a star."
+              : "Two standouts per role below — read more for the full catalog. Flagship projects are marked with a star. Tap any card for the full story."
           }
         />
       </Reveal>
@@ -211,9 +221,14 @@ export function Projects() {
           assistive-tech users, reduced-motion, and any no-WebGL fallback. */}
       <div className="mt-12">
         <h3 className="mb-5 font-mono text-xs tracking-widest text-muted-foreground uppercase">
-          All projects
+          {showAll ? "All projects" : "Selected projects"}
         </h3>
-        <ul className="grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul
+          className={cn(
+            "grid list-none gap-4 sm:grid-cols-2",
+            showAll ? "lg:grid-cols-3" : "lg:grid-cols-4"
+          )}
+        >
           {visibleProjects.map((project, i) => {
             const Icon = getProjectIcon(project)
             return (
@@ -267,6 +282,29 @@ export function Projects() {
             )
           })}
         </ul>
+
+        {hasMoreProjects ? (
+          <div className="mt-6 flex justify-center">
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-full"
+              aria-expanded={showAll}
+              onClick={() => setShowAll((v) => !v)}
+            >
+              {showAll
+                ? "Show less"
+                : `Read ${sortedProjects.length - previewProjectsList.length} more`}
+              <ChevronDown
+                data-icon="inline-end"
+                className={cn(
+                  "transition-transform duration-300",
+                  showAll && "rotate-180"
+                )}
+              />
+            </Button>
+          </div>
+        ) : null}
       </div>
 
       <ProjectDetailDialog
