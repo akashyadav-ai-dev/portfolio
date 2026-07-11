@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react"
 
-import { profile } from "@/lib/profile"
+import { profile, experienceNavItems } from "@/lib/profile"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import CardNav, { type CardNavItem } from "@/components/reactbits/CardNav"
@@ -19,6 +19,7 @@ const navCards: CardNavItem[] = [
         href: "#experience",
         ariaLabel: "Go to Experience",
       },
+      ...experienceNavItems,
     ],
   },
   {

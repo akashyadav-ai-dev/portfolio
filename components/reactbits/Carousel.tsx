@@ -2,9 +2,10 @@
 
 import * as React from "react"
 import { useReducedMotion } from "motion/react"
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowUpRight, ChevronLeft, ChevronRight, Star } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 export interface CarouselItem {
   id: number
@@ -12,6 +13,7 @@ export interface CarouselItem {
   description: string
   icon?: React.ReactNode
   meta?: string
+  featured?: boolean
   onReadMore?: () => void
 }
 
@@ -70,18 +72,34 @@ export default function Carousel({ items }: CarouselProps) {
           <article
             key={item.id}
             data-carousel-card
-            className="flex shrink-0 basis-full snap-start flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card ring-1 ring-foreground/5 transition-shadow duration-200 hover:shadow-sm sm:basis-[calc(50%-0.5rem)]"
+            className={cn(
+              "flex shrink-0 basis-full snap-start flex-col justify-between overflow-hidden rounded-2xl border bg-card ring-1 transition-shadow duration-200 hover:shadow-sm sm:basis-[calc(50%-0.5rem)]",
+              item.featured
+                ? "border-amber-500/30 ring-amber-500/35"
+                : "border-border ring-foreground/5"
+            )}
           >
             <div className="flex w-full flex-col gap-3 p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="grid size-9 place-items-center rounded-lg bg-muted text-foreground ring-1 ring-foreground/10">
                   {item.icon}
                 </span>
-                {item.meta ? (
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {item.meta}
-                  </span>
-                ) : null}
+                <div className="flex items-center gap-2">
+                  {item.featured ? (
+                    <span
+                      className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-300"
+                      title="Flagship project"
+                    >
+                      <Star aria-hidden="true" className="size-3 fill-current" />
+                      Flagship
+                    </span>
+                  ) : null}
+                  {item.meta ? (
+                    <span className="font-mono text-xs text-muted-foreground">
+                      {item.meta}
+                    </span>
+                  ) : null}
+                </div>
               </div>
               <div className="flex flex-col gap-1.5">
                 <h4 className="text-base leading-snug font-semibold tracking-tight text-foreground">

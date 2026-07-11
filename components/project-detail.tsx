@@ -23,6 +23,14 @@ import {
   TicketCheck,
   Trophy,
   Workflow,
+  Star,
+  Users,
+  Globe,
+  Scissors,
+  GraduationCap,
+  Mic,
+  Building2,
+  Video,
   type LucideIcon,
 } from "lucide-react"
 
@@ -64,6 +72,13 @@ const ICON_BY_HINT: Record<string, LucideIcon> = {
   CalendarCheck,
   Trophy,
   FileCheck,
+  Users,
+  Globe,
+  Scissors,
+  GraduationCap,
+  Mic,
+  Building2,
+  Video,
 }
 
 // Fallback for any project without an `iconHint` (e.g. older entries).
@@ -74,6 +89,37 @@ export function getProjectIcon(project: Project): LucideIcon {
     return ICON_BY_HINT[project.iconHint]
   }
   return ICON_BY_TITLE[project.title] ?? LayoutGrid
+}
+
+export function ProjectFeaturedBadge({
+  className,
+  compact = false,
+}: {
+  className?: string
+  compact?: boolean
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/10 font-medium text-amber-700 dark:text-amber-300",
+        compact ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1 text-xs",
+        className
+      )}
+      title="Flagship project"
+    >
+      <Star
+        aria-hidden="true"
+        className={compact ? "size-3 fill-current" : "size-3.5 fill-current"}
+      />
+      {!compact ? (
+        <>
+          <span>Flagship</span>
+          <Trophy aria-hidden="true" className="size-3.5 opacity-80" />
+        </>
+      ) : null}
+      <span className="sr-only">Flagship project</span>
+    </span>
+  )
 }
 
 export function ProjectCover({
@@ -155,6 +201,7 @@ export function ProjectDetailBody({ project }: { project: Project }) {
             {project.title}
           </DialogTitle>
           <div className="flex flex-wrap items-center gap-2">
+            {project.featured ? <ProjectFeaturedBadge /> : null}
             {project.role ? (
               <Badge
                 variant="outline"

@@ -2,18 +2,18 @@
 
 import * as React from "react"
 import { useReducedMotion } from "motion/react"
-import { ChevronDown, Maximize2 } from "lucide-react"
+import { Maximize2 } from "lucide-react"
 
-import { projects, type Project } from "@/lib/profile"
+import { displayProjects, projects, type Project } from "@/lib/profile"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { SectionHeading } from "@/components/section-heading"
 import { Reveal } from "@/components/reveal"
 import DomeGallery from "@/components/reactbits/DomeGallery"
 import {
   ProjectCover,
   ProjectDetailDialog,
+  ProjectFeaturedBadge,
   getProjectIcon,
 } from "@/components/project-detail"
 
@@ -116,7 +116,9 @@ function coverTile(highlightTitle: string, project: Project): string {
 // detail dialog. Projects without highlights fall back to a single title tile.
 type DomeWork = { highlightTitle: string; project: Project }
 
-const domeWorks: DomeWork[] = projects.flatMap((project) => {
+const sortedProjects = displayProjects(projects)
+
+const domeWorks: DomeWork[] = sortedProjects.flatMap((project) => {
   const highlights = project.highlights ?? []
   if (highlights.length === 0) {
     return [{ highlightTitle: project.title, project }]
@@ -147,15 +149,8 @@ export function Projects() {
   const isTabletUp = useMinWidth("(min-width: 640px)")
   const [selected, setSelected] = React.useState<Project | null>(null)
   const [open, setOpen] = React.useState(false)
-  const [showAll, setShowAll] = React.useState(false)
 
-  // The drag-to-explore 3D dome is desktop/tablet-only: on phones it forces an
-  // oversized sphere that overflows the viewport and is costly to render, so we
-  // skip it entirely and let the fully accessible project grid below carry the
-  // mobile experience.
-  const showDome = !reduceMotion && isTabletUp
-
-  const visibleProjects = showAll ? projects : projects.slice(0, 3)
+  const visibleProjects = sortedProjects
 
   const images = React.useMemo(
     () =>
@@ -165,6 +160,8 @@ export function Projects() {
       })),
     []
   )
+
+  const showDome = !reduceMotion && isTabletUp
 
   const openProject = React.useCallback((project: Project) => {
     setSelected(project)
@@ -182,8 +179,8 @@ export function Projects() {
           title="Things I've built and shipped."
           description={
             showDome
-              ? "Every tile in the dome is an individual piece of work shipped across these products. Drag to explore — or use the project list below — and open any tile for the full story."
-              : "Individual pieces of work shipped across these products. Tap any card for the full story."
+              ? "Every tile in the dome is an individual piece of work shipped across these products. Flagship projects are marked with a star. Drag to explore — or browse the full list below."
+              : "Individual pieces of work shipped across these products. Flagship projects are marked with a star. Tap any card for the full story."
           }
         />
       </Reveal>
@@ -225,7 +222,12 @@ export function Projects() {
                   type="button"
                   aria-label={`View details for ${project.title}`}
                   onClick={() => openProject(project)}
-                  className="group/card flex h-full w-full cursor-pointer flex-col gap-3 overflow-hidden rounded-xl bg-card p-4 text-left ring-1 ring-foreground/10 transition-all duration-200 outline-none hover:-translate-y-0.5 hover:bg-muted/20 hover:shadow-sm hover:ring-foreground/25 focus-visible:ring-2 focus-visible:ring-ring"
+                  className={cn(
+                    "group/card flex h-full w-full cursor-pointer flex-col gap-3 overflow-hidden rounded-xl bg-card p-4 text-left ring-1 transition-all duration-200 outline-none hover:-translate-y-0.5 hover:bg-muted/20 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring",
+                    project.featured
+                      ? "ring-amber-500/40 hover:ring-amber-500/55"
+                      : "ring-foreground/10 hover:ring-foreground/25"
+                  )}
                 >
                   <ProjectCover
                     Icon={Icon}
@@ -234,9 +236,14 @@ export function Projects() {
                     alt={project.imageAlt}
                     className="aspect-[16/9] rounded-lg"
                   />
-                  <span className="font-mono text-xs font-medium tracking-wide text-foreground/70">
-                    {project.org}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs font-medium tracking-wide text-foreground/70">
+                      {project.org}
+                    </span>
+                    {project.featured ? (
+                      <ProjectFeaturedBadge compact />
+                    ) : null}
+                  </div>
                   <span className="text-base font-semibold tracking-tight">
                     {project.title}
                   </span>
@@ -260,27 +267,6 @@ export function Projects() {
             )
           })}
         </ul>
-
-        {projects.length > 3 ? (
-          <div className="mt-6 flex justify-center">
-            <Button
-              variant="outline"
-              size="sm"
-              className="rounded-full"
-              aria-expanded={showAll}
-              onClick={() => setShowAll((v) => !v)}
-            >
-              {showAll ? "Show less" : `Show ${projects.length - 3} more`}
-              <ChevronDown
-                data-icon="inline-end"
-                className={cn(
-                  "transition-transform duration-300",
-                  showAll && "rotate-180"
-                )}
-              />
-            </Button>
-          </div>
-        ) : null}
       </div>
 
       <ProjectDetailDialog

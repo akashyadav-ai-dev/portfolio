@@ -24,7 +24,7 @@ export const profile = {
   ],
   highlights: [
     { label: "Years of experience", value: "5+" },
-    { label: "Products shipped @ Trilogy", value: "4" },
+    { label: "Products shipped @ Trilogy", value: "5+" },
     { label: "AI training conversations", value: "100K+" },
     { label: "Published papers", value: "2" },
   ],
@@ -38,6 +38,8 @@ export const profile = {
 
 export type Experience = {
   company: string
+  /** URL hash anchor for in-page deep links, e.g. `#trilogy`. */
+  anchor: string
   role: string
   period: string
   startDate: string
@@ -56,6 +58,7 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     company: "Trilogy",
+    anchor: "trilogy",
     role: "AI First Full Stack Developer",
     period: "Dec 2024 — Present",
     startDate: "2024-12",
@@ -64,13 +67,13 @@ export const experiences: Experience[] = [
     type: "Specialist · Engineering",
     current: true,
     summary:
-      "Full-stack AI engineer and de facto technical lead across four production products — 270 commits over 15 repositories — spanning AI media-localization, an enterprise help-desk, an AI sales CRM, and a SharePoint modernization suite, each owned end-to-end from data model to release pipeline.",
+      "Full-stack AI engineer and de facto technical lead across 15 production surfaces — 270+ commits — spanning enterprise video localization, help-desk GenAI, AI sales CRM, SharePoint intranet modernization, and standalone speech-to-insight microservices, each owned end-to-end from data model to release pipeline.",
     points: [
-      "Primary engineer on Tivian CXI AI, an AI voiceover & localization-QA platform (127 commits) — a RedwoodJS/GraphQL + serverless backend, a Box ingestion pipeline, a Konva annotation engine, script versioning and compare modes, GPT-4o vision analysis, and multilingual AI voiceovers (AWS Translate + TTS).",
-      "Re-architected Tivian's kiosk review flow from signature-trusted JWTs to revocable, expiring DB-backed UUID tokens — with a backward-compat path that transparently upgrades legacy links, so nothing broke in production.",
-      "Shipped Kayako's AI transcription & summarization as a single feature landed across 5 repositories in one coordinated change — a PHP provider-abstraction backend over OpenAI Whisper, an Ember agent UI, feature flags, and per-environment Terraform/Ansible config.",
-      "Architected Jigsaw CRM's Microsoft Teams meeting-intelligence pipeline via Microsoft Graph — idempotent transcript ingestion feeding LangChain/OpenAI analysis (sentiment, action items, churn risk) through a centralized, tenant-scoped write path.",
-      "Owned the Bonzai 2.0 SharePoint modernization suite end-to-end — a 15+ web-part SPFx library with runtime CSS-token theming, a tenant-migration scanner, and a docs/release control plane keeping code, release notes, and binaries in lockstep.",
+      "Primary engineer on MediaIntelligenceStudio (Tivian CXI AI) — a RedwoodJS/GraphQL enterprise video platform with Lexical script versioning, Konva annotation, kiosk review, Box DAM ingest, GPT-4o vision QA, and multilingual AI voiceovers (AWS Translate + TTS).",
+      "Re-architected kiosk review from signature-trusted JWTs to revocable, expiring DB-backed UUID tokens with a backward-compat upgrade path so legacy share links never broke in production.",
+      "Shipped VoiceDesk Intelligence (Kayako AI transcription) as a coordinated 5-repository same-day rollout — PHP Whisper provider layer, Ember agent UI, feature flags, usage metering, and multi-region deploy config — plus a standalone AudioIntelligenceService CrewAI microservice.",
+      "Architected MeetingPulse Hub (Jigsaw CRM Teams integration) via Microsoft Graph — subscription lifecycle, tenant-scoped OAuth, transcript ingestion, and LangChain/OpenAI meeting intelligence (sentiment, action items, churn risk).",
+      "Owned EnterpriseWorkspacePlatform (Bonzai 2.0) — an 81.5k-LOC SPFx intranet with 30+ web parts, runtime theming, a tenant-wide migration scanner, and a versioned release train at v1.0.581.",
     ],
     stack: [
       "React",
@@ -86,6 +89,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "TopCX",
+    anchor: "topcx",
     role: "Software Engineer",
     period: "Mar 2024 — Dec 2024",
     startDate: "2024-03",
@@ -94,12 +98,13 @@ export const experiences: Experience[] = [
     type: "Engineering",
     concurrentNote: "Concurrent contract alongside Gigmo Solutions",
     summary:
-      "Full-stack & applied-AI engineer/architect on TopCX Elite, a multi-tenant, multi-CRM (Zendesk & Salesforce) GenAI customer-experience SaaS — a suite of agent copilots plus QA-scoring, analytics, and survey modules on a message-driven microservice fleet, shipped as a Stripe-billed Zendesk Marketplace app.",
+      "Full-stack & applied-AI engineer on TopCX Elite — a nine-product, multi-tenant GenAI CX suite (Zendesk & Salesforce) shipped as a Stripe-billed marketplace app: ResolutionCopilot, KnowledgeCopilot, ContextLens Search, ReplyForge, ThreadBrief, AgentQualityScorecard, SupportMetricsHub, FeedbackPulse, and TeamSyncHub on a RabbitMQ microservice fleet.",
     points: [
-      "Built a two-stage RAG resolution engine (MongoDB Atlas $vectorSearch + TinyBERT cross-encoder rerank) with group-scoped, no-hallucination grounding, and a streaming OpenAI Assistants v2 knowledge-base chatbot with cited source links.",
-      "Shipped agent copilots for semantic/keyword ticket search, grounded email drafting (with an instruction-validity classifier), and cached ticket summaries — plus LLM-rubric agent-quality scoring, a 26-KPI operations & topic-analytics dashboard, and a tokenized CSAT/NPS survey system.",
-      "Engineered the platform backbone: a durable RabbitMQ event mesh across ~18 Dockerized services (4 FastAPI microservices + 6 consumers + 8 crons), a 50%-cheaper async OpenAI Batch ingestion pipeline, Presidio PII anonymization before any LLM call, and JWT auth with feature-level RBAC and Stripe billing.",
-      "Published shared CRM/DB/LLM logic as versioned internal packages to a private PyPI, and re-architected the analytics engine into zenalysis — a from-scratch, fully-tested async FastAPI service (~9k LOC) with dual pandas/DuckDB engines behind one dependency-injection seam.",
+      "Built ResolutionCopilot's two-stage RAG engine (MongoDB Atlas $vectorSearch + TinyBERT cross-encoder rerank) with group-scoped, no-hallucination grounding, and KnowledgeCopilot — a streaming OpenAI Assistants v2 chatbot with cited OneDrive source links.",
+      "Shipped ContextLens semantic search, ReplyForge grounded email drafting (12-category instruction classifier), ThreadBrief hash-cached summaries, AgentQualityScorecard (13 LLM QA dimensions), SupportMetricsHub (26 KPIs + topic modelling), and FeedbackPulse CSAT/NPS surveys.",
+      "Delivered TeamSyncHub — the suite's only WebSocket product — with presence, typing indicators, read receipts, and group-scoped agent chat over MongoDB-backed history.",
+      "Engineered NexusPlatform: ~18 Dockerized services, OpenAI Batch ingestion (~50% cheaper), Presidio PII scrubbing, JWT + feature RBAC, Stripe seat licensing, and 12 versioned internal PyPI packages.",
+      "Re-architected analytics into AnalyticsIntelligence Platform (zenalysis) — a fully-tested async FastAPI service (~9k LOC) with dual pandas/DuckDB engines behind one dependency-injection seam.",
     ],
     stack: [
       "Python",
@@ -114,6 +119,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Gigmo Solutions",
+    anchor: "gigmo",
     role: "Software Engineer",
     period: "Mar 2023 — Dec 2024",
     startDate: "2023-03",
@@ -121,13 +127,13 @@ export const experiences: Experience[] = [
     location: "Gurugram, Haryana, India",
     type: "Engineering",
     summary:
-      "Backend & platform engineer on Gigmos, a production payroll-and-payments platform for a globally distributed gig workforce — owning the money-movement spine across a monorepo of ~16 Dockerized microservices on Microsoft Dataverse.",
+      "Backend & platform engineer on Gigmos — a production payroll-and-payments platform for distributed gig workers and enterprise HR — owning the money-movement spine across ~16 Dockerized FastAPI microservices on Microsoft Dataverse.",
     points: [
-      "Led a team of 4 to design an industry-standard QA dashboard with text analysis, classification and KPIs using in-house BERT models and GPT.",
-      "Migrated the product database to MongoDB for a 23% performance boost — recognized by the MongoDB Innovators Program — and moved the vector DB from Weaviate to Mongo Atlas Vector using HNSW.",
-      "Engineered 10+ production-grade, non-hallucinating GPT-3.5 Turbo prompts effective across both Llama and GPT models.",
-      "Built and owned the end-to-end payout path — an attendance/working-days cron feeding a FastAPI payroll engine (tiered ticket-rate pay, incentives, CVR/CWT/SRR deductions, TDS, and leave-aware proration) that settles domestic INR via NEFT files and cross-border USD through ICICI Bank's remittance API, secured by a from-primitives AES-256 + RSA hybrid-encryption envelope and a staging→history→reconcile state machine; batch processing for 400+ users cut manual work from 3 days to ~2 hours.",
-      "Built the platform's Microsoft Dataverse / Dynamics CRM data layer in Python (OAuth2 OData with $batch change-sets), SharePoint/Graph document pipelines, and an AI exception-adjudication service (CrewAI + OCR) — all on a Dockerized FastAPI microservice fleet.",
+      "Owned DynamicCompensation Engine — a config-driven tiered pay calculator (SSAT × productivity matrix, star bonuses, CVR/CWT/SRR deductions, TDS, hold/release policy-as-code) with versioned audit runs and NEFT bank-file output for 400+ workers.",
+      "Built SecureFlow Disbursement System — ICICI outward-remittance integration with per-request AES-256 + RSA hybrid encryption, FEMA-compliant payloads, SharePoint compliance-document gating, and a staging→history→reconcile state machine that prevents double payment.",
+      "Shipped AttendanceIntelligence Engine — a 4×/day cron computing holiday-type-aware payable working days, the upstream input that drives correct pay proration.",
+      "Delivered IntelligentDisputeResolver — CrewAI + OCR exception adjudication routing six dispute types with idempotent Dataverse write-back.",
+      "Built reusable Dataverse OData clients ($batch change-sets, JWT-aware token refresh) and SharePoint/Graph document pipelines powering CaseFlowAggregator ETL and EnterprisePayroll Orchestrator HR flows.",
     ],
     stack: [
       "Python",
@@ -138,6 +144,36 @@ export const experiences: Experience[] = [
       "CrewAI",
       "BERT",
       "MongoDB Atlas",
+    ],
+  },
+  {
+    company: "Personal",
+    anchor: "personal",
+    role: "Independent Builder",
+    period: "2023 — Present",
+    startDate: "2023-01",
+    endDate: "",
+    location: "Remote",
+    type: "Side Projects",
+    summary:
+      "Ten full-stack products spanning AI agent infrastructure, Zendesk analytics, browser automation, creator tools, and enterprise learning — each shipped end-to-end with production patterns (multi-tenancy, OAuth, async workers, 340+ tests).",
+    points: [
+      "pyDataverseOps — published PyPI SDK for Microsoft Dataverse with $batch bulk operations and pandas-native CRUD.",
+      "VideoAssetIntelligence — script-aware video library with OpenAI Assistants vector-store RAG and a floating AI chat widget.",
+      "AnalyticsIntelligence Platform (Zenalysis) — multi-tenant Zendesk analytics with 22+ KPIs, anomaly detection, and dual pandas/DuckDB engines with parity-tested contracts.",
+      "BrowserAutomationRuntime — MCP + REST browser agent with YAML Page Manifest observe-act interface and 20+ automation tools.",
+      "ContentCurationEngine — YouTube-to-Shorts pipeline with Whisper transcription, AI segment selection, and parallel FFmpeg rendering.",
+      "LearningEcosystem — enterprise LMS backend with 60+ endpoints, RBAC, counselor hierarchies, and compliance hour tracking.",
+    ],
+    stack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Playwright",
+      "OpenAI",
+      "PostgreSQL",
+      "DuckDB",
     ],
   },
 ]
@@ -171,21 +207,29 @@ export type Project = {
   highlights?: ProjectHighlight[]
   /** Problem-solving and resilience notes from delivery. */
   resilience?: string[]
+  /** Flagship work — surfaced with a star/trophy in lists and sorted first. */
+  featured?: boolean
+}
+
+/** Stable sort: featured projects first, preserving source order within each group. */
+export function displayProjects(list: Project[] = projects): Project[] {
+  return [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
 }
 
 // Selected work drawn from real, shipped projects across roles.
 // Trilogy flagships lead, followed by the TopCX platform modules and earlier work.
 export const projects: Project[] = [
   {
-    title: "Tivian CXI — AI Video Review & Interactive Content Platform",
+    title: "MediaIntelligenceStudio — Enterprise Video Asset Review & Automation",
     org: "Trilogy",
     period: "Early–mid 2025",
     role: "Primary Engineer",
+    featured: true,
     iconHint: "Clapperboard",
     image: "/projects/tivian-cxi.jpg",
     imageAlt: "Film clapperboard and video-editing timeline",
     description:
-      "Primary engineer on an enterprise platform for AI-assisted script authoring, video/PDF review, and multilingual voiceover. Owned a large surface end-to-end: a versioned script editor, a canvas annotation engine with compare/archive modes, secure token-based kiosk review, collaborative locking, and AWS Lambda–driven file pipelines.",
+      "Primary engineer on an enterprise platform for AI-assisted script authoring, video/PDF review, and multilingual voiceover — versioned Lexical editor, Konva annotation with compare/archive modes, secure kiosk review, collaborative locking, and AWS Lambda–driven media pipelines on Box DAM.",
     longDescription:
       "Built on a RedwoodJS portal (GraphQL + Prisma) with a React/TypeScript front end and a FastAPI voiceover-QA microservice. The script editor (Lexical) tracks changes and manages chapter/module versioning, with Lambda handlers for create/rename/delete and JWT-derived authorship stamping. The annotation engine (Konva) keeps overlays pixel-aligned across resize and zoom via a ResizeObserver + stage scaling, supports side-by-side compare of current vs. archived versions, and powers a kiosk review mode with grid/filter views and shareable tokens. A submit/approve workflow records audit history, acquires/releases permanent locks, and emails the asset manager via Postmark; multilingual voiceover routes script text through AWS Translate before TTS. Media flows through AWS Lambda webhooks and S3/Box storage.",
     stack: [
@@ -245,10 +289,11 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Kayako — AI Transcription & Summary for Enterprise Help-Desk",
+    title: "VoiceDesk Intelligence — Enterprise Help-Desk AI Transcription",
     org: "Trilogy",
     period: "2024–2025",
     role: "Full-Stack Engineer (end-to-end owner)",
+    featured: true,
     iconHint: "FileAudio",
     image: "/projects/kayako.jpg",
     imageAlt: "Audio waveform and sound-recording studio",
@@ -307,7 +352,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Jigsaw CRM — Microsoft Teams Meeting Intelligence",
+    title: "MeetingPulse Hub — Microsoft Teams Meeting Intelligence",
     org: "Trilogy",
     period: "Early–mid 2025",
     role: "Backend / Integration Engineer",
@@ -363,15 +408,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Bonzai — SharePoint SPFx Intranet Suite & Migration Scanner",
+    title: "EnterpriseWorkspacePlatform — SharePoint Digital Workplace Intranet",
     org: "Trilogy",
     period: "2025–2026",
     role: "Major Contributor",
+    featured: true,
     iconHint: "LayoutGrid",
     image: "/projects/bonzai.jpg",
     imageAlt: "Modern corporate office workspace",
     description:
-      "Contributor to a SharePoint Framework (SPFx) intranet product — built and maintained a library of reusable enterprise web parts (directories, document rollups/portals, search, tabbed panels, banners, sliders), authored a tenant-wide PowerShell Web Parts Scanner that inventories and classifies components for migration, and maintained the product documentation site.",
+      "Contributor to an 81.5k-LOC SharePoint Framework intranet — 30+ reusable web parts, runtime CSS-token theming, a tenant-wide PowerShell migration scanner, and a versioned SPFx release train at v1.0.581.",
     longDescription:
       "Worked across three repos. The SPFx suite (Node, Gulp, SPFx 1.21, React 17, Fluent UI, TypeScript) is organized around a shared layer (services, models, SCSS theming) and feature web parts, packaged through a versioned release train into a deployable .sppkg. Maintained and fixed numerous web parts — Employee Directory, Advanced Links, Documents Portal/Rollup/Table, tabbed, advanced search, events/news rollups, banners, sliders — including cross-cutting fixes for image/thumbnail selection and metadata display. Separately authored a tenant-wide Web Parts Scanner in PowerShell 7 (PnP.PowerShell, Azure AD app-only auth) that discovers site collections and pages in parallel, classifies each web part as Bonzai/Microsoft/custom/third-party/broken, and emits JSON + executive Markdown reports for migration planning. Also maintained the Next.js + Fumadocs documentation site.",
     stack: [
@@ -386,7 +432,7 @@ export const projects: Project[] = [
       "Next.js",
       "Fumadocs",
     ],
-    metric: "15+ web parts · tenant-wide scanner",
+    metric: "81.5k LOC · 30+ web parts · v1.0.581",
     highlights: [
       {
         title: "Reusable enterprise web-part library",
@@ -424,15 +470,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "TopX — AI Ticket Resolution",
+    title: "ResolutionCopilot — AI-Powered Ticket Resolution Engine",
     org: "TopCX",
     period: "2024",
     role: "Backend & AI Engineer",
+    featured: true,
     iconHint: "TicketCheck",
     image: "/projects/topx.jpg",
     imageAlt: "Customer support help-desk workspace",
     description:
-      "Agent copilot that auto-resolves a live support ticket by retrieving and reranking the most relevant past resolutions, grounded only in the org's own resolved-ticket history.",
+      "Agent copilot that auto-resolves live support tickets by retrieving and reranking past resolutions — two-stage RAG with MongoDB Atlas vector search and TinyBERT cross-encoder reranking, grounded only in the org's own resolved-ticket history.",
     longDescription:
       "On ticket open, TopX PII-masks the conversation, uses an LLM to extract the customer's problem, entities, aspects, intent and sentiment as structured JSON, then builds a query for vector search over MongoDB Atlas Vector. Candidates are pre-filtered by the ticket's CRM group and reranked by a cross-encoder with a confidence threshold, so agents only ever see grounded, high-relevance answers. Results are persisted with feedback capture and a capped 'regenerate' budget, plus group-change re-resolution when a ticket is reassigned.",
     stack: [
@@ -488,7 +535,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "BotX — Knowledge-Base Copilot",
+    title: "KnowledgeCopilot — Multi-Tenant Knowledge-Base Assistant",
     org: "TopCX",
     period: "2024",
     role: "Backend & AI Engineer",
@@ -496,7 +543,7 @@ export const projects: Project[] = [
     image: "/projects/botx.jpg",
     imageAlt: "Chat conversation bubbles on a screen",
     description:
-      "Streaming knowledge-base chatbot that answers agents from their org's own uploaded docs, with inline source links and strict no-hallucination grounding.",
+      "Streaming multi-tenant knowledge-base chatbot grounded on each org's own documents — OpenAI Assistants with file_search vector stores, OneDrive ingestion, inline citations, and strict no-hallucination guardrails.",
     longDescription:
       "BotX builds per-org, per-group OpenAI Assistants backed by file-search vector stores assembled from the groups an agent is entitled to. Documents are pulled from OneDrive, uploaded into the assistant's vector store, and answers stream token-by-token. Each answer's citations are resolved back to filenames and turned into time-boxed OneDrive share links, while daily per-agent quotas, per-day threads, and chat history are tracked in MongoDB.",
     stack: [
@@ -548,7 +595,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "SearchX — Semantic & Keyword Ticket Search",
+    title: "ContextLens Search — Semantic Case & KB Search",
     org: "TopCX",
     period: "2024",
     role: "Backend & AI Engineer",
@@ -608,7 +655,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "EmailX — Grounded Email Drafting",
+    title: "ReplyForge Assistant — Grounded Email Drafting Copilot",
     org: "TopCX",
     period: "2024",
     role: "Backend & AI Engineer",
@@ -667,7 +714,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Ticket Summary — Cached LLM Summaries",
+    title: "ThreadBrief — Cached LLM Ticket Summarization",
     org: "TopCX",
     period: "2024",
     role: "Backend & AI Engineer",
@@ -708,10 +755,11 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "XQA — AI Agent Quality Scoring",
+    title: "AgentQualityScorecard — Automated Agent Quality Assessment",
     org: "TopCX",
     period: "2024",
     role: "Backend & AI Engineer",
+    featured: true,
     iconHint: "ClipboardCheck",
     image: "/projects/xqa.jpg",
     imageAlt: "Quality checklist on a clipboard",
@@ -768,10 +816,11 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "XAnalytics — Support Operations & Topic Analytics",
+    title: "SupportMetricsHub — Enterprise Support Performance Analytics",
     org: "TopCX",
     period: "2024",
     role: "Backend & AI Engineer",
+    featured: true,
     iconHint: "BarChart3",
     image: "/projects/xanalytics.jpg",
     imageAlt: "Analytics dashboard with charts and graphs",
@@ -831,7 +880,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "XSurvey — CSAT & NPS Feedback Surveys",
+    title: "FeedbackPulse — CSAT & NPS Feedback Surveys",
     org: "TopCX",
     period: "2024",
     role: "Backend & AI Engineer",
@@ -893,7 +942,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "TopCX Platform & Multi-Tenant Ingestion",
+    title: "NexusPlatform — Multi-Tenant CX Control Plane",
     org: "TopCX",
     period: "2024",
     role: "Backend & AI Platform Engineer",
@@ -958,15 +1007,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Gig Payroll Calculation Engine",
+    title: "DynamicCompensation Engine — Tiered Performance-Based Pay",
     org: "Gigmo Solutions",
     period: "2023–2024",
     role: "Owner & Lead Engineer",
+    featured: true,
     iconHint: "Calculator",
     image: "/projects/gig-payroll.jpg",
     imageAlt: "Calculator with financial spreadsheets",
     description:
-      "Built and owned the FastAPI engine that turns raw performance data into the exact rupee a gig worker is paid each month — a multi-factor calculation pipeline with an SSAT-tier × productivity-band rate matrix, performance-linked incentives and deductions, TDS, and leave-aware working-days proration, all sourced from Microsoft Dataverse. One wrong formula here mispays an entire workforce, so correctness and auditability were the whole job.",
+      "Built and owned the FastAPI engine that computes tiered performance-based pay for distributed gig workers — SSAT-tier × productivity-band rate matrix, incentives, deductions, TDS, and leave-aware proration sourced from Microsoft Dataverse.",
     longDescription:
       "A FastAPI service (29 modules, 6 endpoints) that computes monthly gig-worker payroll from KPIs stored across 14 Microsoft Dataverse entities. The orchestrator runs a 10+ step pipeline per worker: read KPIs → pre-exception adjustments (arrears, missed cases) → write-back → post-exception recalculation of CVR/SSAT/SRR and working days → net-payable → a separate fixed-rate plan path → versioned payment write. The core earnings engine looks up a ticket rate from a Dataverse-configured SSAT-tier × productivity-band matrix (bands from low through titanium), layers a star bonus when attendance/productivity/SSAT clear thresholds, then applies CVR-shortfall, CWT-overrun and SRR floor-to-base-rate deductions, missed-case penalties, arrears, percentage adjustments and TDS. A leave-aware working-days sub-engine prorates pay over handover/last-working-day windows using holiday calendars by worker type. Output is one versioned record per worker (monotonic run numbers with bank-state carry-forward) plus an NEFT bank file, audit CSVs, and base64 Excel exports for the React dashboard — the direct input to the disbursement engine.",
     stack: [
@@ -1020,15 +1070,16 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "ICICI Bank Disbursement Engine",
+    title: "SecureFlow Disbursement System — Cross-Border Payment Processor",
     org: "Gigmo Solutions",
     period: "2023–2024",
     role: "Owner & Lead Engineer",
+    featured: true,
     iconHint: "Landmark",
     image: "/projects/icici-disbursement.jpg",
     imageAlt: "Bank building facade with columns",
     description:
-      "Built and owned the FastAPI service that actually moves the money — paying gig workers through ICICI Bank's encrypted corporate outward-remittance (ORM) API. A two-phase lock → pay → reconcile flow, per-request AES-256/RSA hybrid encryption against the bank's certificate, FEMA-compliant payloads, compliance-document gating, and hard double-payment protection. This service touches real funds, so every safeguard is deliberate.",
+      "Built and owned the cross-border payment processor that moves gig-worker payouts through ICICI Bank's encrypted outward-remittance API — AES-256 + RSA hybrid encryption, FEMA-compliant payloads, compliance-document gating, and staging→history→reconcile idempotency.",
     longDescription:
       "A FastAPI service that disburses the payroll produced upstream. The flow is intentionally three-staged: /bank_process_lock aggregates and freezes payment rows into a Dataverse staging table behind an Azure AD security-group authorization gate; /proceed_to_payment validates each row, attaches base64 compliance documents (Agreement, Invoice, Form 15C) pulled from SharePoint via Microsoft Graph, and submits one beneficiary at a time to ICICI's ORM REST API; /inquire_api later polls the bank by running serial number and reconciles outcomes back to Dataverse. Every request is encrypted with a hybrid scheme implemented from the bank's spec: a fresh 32-byte AES-256-CBC key + IV encrypts each field (IV prepended, base64), the session key is RSA-wrapped (PKCS1v15) under ICICI's X.509 certificate and sent as a header, and responses are recursively decrypted. Payloads are FEMA-compliant — purpose codes (e.g. S1023), EEFC account routing, BIC normalization, and nested Form-A2/FEMA declarations. Safety is layered: payments are de-duplicated against a history table on (month, year, gig worker), rows missing any compliance document are flagged and skipped, failed disbursements are retained with bank error detail, and successes record serial numbers for reconciliation.",
     stack: [
@@ -1083,7 +1134,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Working-Days & Attendance Engine",
+    title: "AttendanceIntelligence Engine — Real-Time Working Days Calculation",
     org: "Gigmo Solutions",
     period: "2023–2024",
     role: "Owner & Lead Engineer",
@@ -1115,7 +1166,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "AI Exception Adjudication (CrewAI + OCR)",
+    title: "IntelligentDisputeResolver — AI-Powered Exception Adjudication",
     org: "Gigmo Solutions",
     period: "2024",
     role: "AI & Backend Engineer",
@@ -1154,7 +1205,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Real-Time Performance Leaderboard",
+    title: "PerformanceArena — Real-Time LOB Performance Leaderboard",
     org: "Gigmo Solutions",
     period: "2024",
     role: "Backend Engineer",
@@ -1186,7 +1237,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "Document Compliance Audit Pipeline",
+    title: "ComplianceVault — Document Compliance Audit Pipeline",
     org: "Gigmo Solutions",
     period: "2024",
     role: "Data Engineer",
@@ -1217,6 +1268,618 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    title: "AudioIntelligenceService — CrewAI Speech-to-Insight Microservice",
+    org: "Trilogy",
+    period: "Jan 2025",
+    role: "AI Engineer",
+    featured: true,
+    iconHint: "Mic",
+    image: "/covers/transcription.svg",
+    imageAlt: "Audio waveform transcription studio",
+    description:
+      "Greenfield CrewAI + Whisper microservice that transcribes support audio and produces structured summaries — dual entry via Flask web UI and AWS Lambda handler (~5k LOC).",
+    longDescription:
+      "A standalone transcription service built with CrewAI agent orchestration over OpenAI Whisper. Audio uploads flow through a transcriber+summarizer crew that returns structured transcript and markdown summary payloads. Shipped as both a Flask UI for manual runs and a lambda_handler for serverless invocation — extracted from the broader Kayako AI transcription rollout as a reusable speech-to-insight service.",
+    stack: ["Python", "CrewAI", "OpenAI Whisper", "Flask", "AWS Lambda"],
+    metric: "~5k LOC · greenfield delivery",
+    highlights: [
+      {
+        title: "CrewAI agent pipeline",
+        detail:
+          "Transcriber and summarizer agents orchestrated via CrewAI with structured JSON output for downstream CRM ingestion.",
+      },
+      {
+        title: "Dual deployment surfaces",
+        detail:
+          "Same core logic exposed through a Flask web UI and an AWS Lambda handler for on-demand and serverless invocation.",
+      },
+      {
+        title: "Whisper transcription core",
+        detail:
+          "OpenAI Whisper provider with retry, logging, and usage tracking patterns reused across the Kayako platform rollout.",
+      },
+    ],
+  },
+  {
+    title: "TeamSyncHub — Real-Time Agent Collaboration Platform",
+    org: "TopCX",
+    period: "2024",
+    role: "Backend Engineer",
+    iconHint: "Users",
+    image: "/covers/teams.svg",
+    imageAlt: "Team collaboration and messaging",
+    description:
+      "Real-time agent-to-agent chat within the support workspace — WebSocket presence, typing indicators, read receipts, and group-scoped conversation history.",
+    longDescription:
+      "The only WebSocket product in the TopCX Elite suite. Agents connect over /ws/chat channels scoped to shared CRM groups, with online/offline presence stored in MongoDB, last-50-message history on connect, real-time typing events, and unread_count read receipts. An in-memory active_chats registry with asyncio.Lock coordinates concurrent connections per tenant.",
+    stack: ["Python", "FastAPI", "WebSockets", "MongoDB", "asyncio"],
+    highlights: [
+      {
+        title: "WebSocket chat channels",
+        detail:
+          "Per-recipient WebSocket endpoints with connection registry, history replay, and typing-event forwarding.",
+      },
+      {
+        title: "Presence & read receipts",
+        detail:
+          "Online/offline status and unread_count tracking persisted per agent in tenant-scoped MongoDB collections.",
+      },
+      {
+        title: "Group-scoped agent discovery",
+        detail:
+          "Endpoints list agents sharing CRM groups for a ticket, with optional conversation-history filtering.",
+      },
+    ],
+  },
+  {
+    title: "CaseFlowAggregator — Real-Time Case Data ETL Pipeline",
+    org: "Gigmo Solutions",
+    period: "2023–2024",
+    role: "Platform Engineer",
+    iconHint: "Workflow",
+    description:
+      "Scheduled ETL that ingests Microsoft support case data from SharePoint Excel drops, validates against Dataverse master data, and publishes daily dashboard KPI aggregates — 3×/day with SendGrid summary emails.",
+    longDescription:
+      "Ingests Closures and KPIs Excel files from SharePoint, validates and transforms rows against worker/language/team/bank master data, filters by LOB and planning category, batch-upserts case details to Dataverse, and builds daily dashboard rows consumed by DynamicCompensation Engine. Runs on a 3×/day cron with email summaries and automatic file archival to history/.",
+    stack: ["Python", "Microsoft Graph", "SharePoint", "Microsoft Dataverse", "pandas", "SendGrid"],
+    metric: "3×/day cron · case → dashboard ETL",
+    highlights: [
+      {
+        title: "SharePoint → Dataverse pipeline",
+        detail:
+          "Reads monthly Closures/KPIs Excel drops, joins master data, validates LOB/language/category rules, and batch-upserts case details.",
+      },
+      {
+        title: "Dashboard aggregate builder",
+        detail:
+          "Derives daily dashboard rows from case details — the upstream performance metrics feeding payroll calculation.",
+      },
+      {
+        title: "Operational notifications",
+        detail:
+          "SendGrid email summaries after each run with processed-file archival to history/ for auditability.",
+      },
+    ],
+  },
+  {
+    title: "EnterprisePayroll Orchestrator — HR Salary Processing Platform",
+    org: "Gigmo Solutions",
+    period: "2023–2024",
+    role: "Backend Engineer",
+    featured: true,
+    iconHint: "Building2",
+    image: "/projects/gig-payroll.jpg",
+    imageAlt: "Enterprise payroll processing",
+    description:
+      "HR salary processing API for Microsoft employees — BI incentive reports, penalty/deduction pushes, variable pay, LOP calculation, and bank payment file generation integrated with GreytHR and Dataverse.",
+    longDescription:
+      "A FastAPI service (~3k LOC) triggered from PowerApps that orchestrates the employee payroll rail parallel to the gig-worker path. Computes BI incentive KPIs, pushes penalties and variable pay to GreytHR, calculates loss-of-pay with Dataverse write-back, and generates bank payment files uploaded to SharePoint when payroll is locked. Shares KPI math with the intermediate incentive-score preview service.",
+    stack: ["Python", "FastAPI", "GreytHR API", "Microsoft Dataverse", "SharePoint", "SendGrid"],
+    metric: "5 ops endpoints · GreytHR integration",
+    highlights: [
+      {
+        title: "Incentive & penalty orchestration",
+        detail:
+          "BI incentive report generation, penalty push, and variable-pay salary updates to GreytHR via OAuth-authenticated API calls.",
+      },
+      {
+        title: "LOP calculation & payment files",
+        detail:
+          "Loss-of-pay computation with Dataverse persistence and NEFT bank-file generation gated on payroll lock status.",
+      },
+      {
+        title: "PowerApps-triggered API",
+        detail:
+          "API-key–authenticated endpoints designed as the backend for HR PowerApps workflows across Microsoft/Autodesk employees.",
+      },
+    ],
+  },
+  {
+    title: "VideoAssetIntelligence — Script-Aware Video Search with Semantic RAG",
+    org: "Personal",
+    period: "2025–2026",
+    role: "Full-Stack Engineer",
+    featured: true,
+    iconHint: "Video",
+    image: "/covers/video.svg",
+    imageAlt: "Video asset library with AI search",
+    description:
+      "Full-stack video asset manager with time-aligned scripts and an OpenAI Assistants vector-store RAG chat widget — semantic search across uploaded transcripts without re-watching content.",
+    longDescription:
+      "React + FastAPI SPA (~6.5k LOC) for cataloging video assets with associated scripts (PDF, DOCX, TXT). Scripts index into a global OpenAI vector store; a floating AI chat widget answers natural-language questions with citations and follow-up suggestions. Includes multipart upload, tagging, view tracking, and side-by-side video/script viewer layouts.",
+    stack: ["React", "TypeScript", "FastAPI", "OpenAI Assistants API", "Vector Stores", "JWT"],
+    metric: "~6.5k LOC · vector-store RAG",
+    highlights: [
+      {
+        title: "Assistants API + vector store",
+        detail:
+          "Uploaded scripts indexed into a shared vector store; chat responses constrained to asset content with citation JSON.",
+      },
+      {
+        title: "Rich asset viewer",
+        detail:
+          "Side-by-side and single-pane video/script layouts with search, filter, tag, and pagination across the catalog.",
+      },
+      {
+        title: "Admin auth & analytics",
+        detail:
+          "JWT admin login with dashboard aggregate stats and per-asset view tracking.",
+      },
+    ],
+  },
+  {
+    title: "AnalyticsIntelligence Platform — Multi-Tenant SaaS Analytics",
+    org: "Personal",
+    period: "2025–2026",
+    role: "Full-Stack Engineer",
+    featured: true,
+    iconHint: "LineChart",
+    image: "/projects/xanalytics.jpg",
+    imageAlt: "Analytics dashboard with KPI charts",
+    description:
+      "Multi-tenant Zendesk analytics platform with 22+ KPIs across five categories — incremental OAuth ingestion, anomaly detection, driver analysis, and dual pandas/DuckDB engines with parity-tested contracts.",
+    longDescription:
+      "Modular FastAPI monolith (~28k LOC) connecting support orgs to Zendesk via OAuth, ingesting analytics-necessary fields into PostgreSQL, and serving dashboard APIs for filtering, drill-down, anomaly detection, and driver decomposition. Features a custom 28-module Zendesk REST wrapper, 25 Alembic migrations with rollup tables, and a DuckDB-accelerated analytics path guarded by 36 test modules for byte-identical parity with the legacy pandas engine.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "DuckDB", "Pandas", "Zendesk API"],
+    metric: "22+ KPIs · 36-module test suite",
+    highlights: [
+      {
+        title: "22-KPI analytics engine",
+        detail:
+          "Activity, Responses, Handling Speed, Solution Quality, and Service Quality KPIs with card graphs, leaderboards, and ticket drill-down.",
+      },
+      {
+        title: "Dual-engine parity",
+        detail:
+          "Legacy pandas/SQLAlchemy and DuckDB-accelerated paths behind one DI seam with extensive contract tests.",
+      },
+      {
+        title: "Incremental Zendesk ingestion",
+        detail:
+          "Cursor-based bulk export with rate-limit handling and tenant-scoped org_id isolation on every query.",
+      },
+    ],
+  },
+  {
+    title: "ContentCurationEngine — AI-Assisted Short-Form Video Pipeline",
+    org: "Personal",
+    period: "2025–2026",
+    role: "Full-Stack Engineer",
+    iconHint: "Scissors",
+    image: "/covers/video.svg",
+    imageAlt: "Vertical short-form video editing",
+    description:
+      "YouTube-to-Shorts automation — download, transcribe, AI-select viral segments, and render 9:16 clips with burned-in subtitles via parallel FFmpeg workers.",
+    longDescription:
+      "FastAPI + Jinja2 monolith that downloads YouTube videos (yt-dlp), extracts and transcribes audio (OpenAI, chunked for large files), uses an LLM to pick engaging clip boundaries, and renders vertical segments through a parallel FFmpeg/MoviePy pipeline with optional subtitle burn-in. CPU/memory-derived worker pools and UUID-scoped storage directories keep runs isolated.",
+    stack: ["Python", "FastAPI", "MoviePy", "FFmpeg", "OpenAI", "yt-dlp", "Jinja2"],
+    metric: "6-step media pipeline",
+    highlights: [
+      {
+        title: "AI segment selection",
+        detail:
+          "Chat completion prompt identifies viral-leaning clip boundaries from full transcript JSON with length and engagement heuristics.",
+      },
+      {
+        title: "Parallel FFmpeg rendering",
+        detail:
+          "ProcessPoolExecutor fan-out for 9:16 crop/pad, subtitle burn-in, and optimized encoding per segment.",
+      },
+      {
+        title: "Creator workflow UI",
+        detail:
+          "Bootstrap form for URL + options submission and async results gallery with streaming download links.",
+      },
+    ],
+  },
+  {
+    title: "LearningEcosystem — Enterprise Compliance Training Platform",
+    org: "Personal",
+    period: "2025–2026",
+    role: "Backend Engineer",
+    featured: true,
+    iconHint: "GraduationCap",
+    description:
+      "Enterprise LMS backend for mandatory training hour tracking — 11 domain routers, ~60 REST endpoints, counselor hierarchies, course approval workflows, and role-based compliance dashboards.",
+    longDescription:
+      "FastAPI modular monolith (~4.6k LOC) for professional-services compliance training. Tracks 50h technical / 15h non-technical hour targets per employee across service lines and designations. Covers course lifecycle, enrollment (self/instructor/admin), quizzes, learning paths, external certifications, file streaming, and counselor-scoped team dashboards with Outlook SMTP password reset.",
+    stack: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "PostgreSQL", "JWT", "bcrypt"],
+    metric: "11 routers · 60+ endpoints",
+    highlights: [
+      {
+        title: "Compliance hour tracking",
+        detail:
+          "Configurable tech/non-tech hour targets with multi-source aggregation from enrollments and external certifications.",
+      },
+      {
+        title: "Counselor hierarchy RBAC",
+        detail:
+          "Role-based access with counselor-scoped instructor enrollment and team-level compliance dashboards.",
+      },
+      {
+        title: "Full course lifecycle",
+        detail:
+          "Create → approve → enroll → quiz → certificate flow with chapters, file uploads, and learning-path assignment.",
+      },
+    ],
+  },
+  {
+    title: "BrowserAutomationRuntime — AI Agent Browser Control with MCP",
+    org: "Personal",
+    period: "2025–2026",
+    role: "Platform Engineer",
+    featured: true,
+    iconHint: "Globe",
+    description:
+      "Token-efficient browser runtime for AI agents — YAML Page Manifest observe-act interface, 20+ MCP tools, parallel REST API, workflow record/replay, and bot-wall failover via CDP attach.",
+    longDescription:
+      "Node.js runtime (~1,176 graph nodes) giving agents structured access to uncooperative websites without screenshot clicking. Separates reading (Markdown), acting (typed elements), and data (JSON-LD) layers in a YAML envelope. Ships MCP stdio server and Hono REST surface with bearer auth, multi-strategy table extraction, workflow self-healing signatures, and 8 smoke suites + real-world benchmark matrices.",
+    stack: ["TypeScript", "Node.js", "Playwright", "MCP SDK", "Hono", "Zod", "Turndown"],
+    metric: "20+ MCP tools · 1,176-node graph",
+    highlights: [
+      {
+        title: "YAML Page Manifest protocol",
+        detail:
+          "Structured observe-act envelope separating readable Markdown, actionable elements, and JSON-LD data for token-efficient agent loops.",
+      },
+      {
+        title: "Dual transport surfaces",
+        detail:
+          "20+ MCP tools plus parallel REST HTTP API with bearer auth, rate limiting, and shared core runtime.",
+      },
+      {
+        title: "Resilience engineering",
+        detail:
+          "Workflow record/replay with self-healing signatures, bot-wall failover (headless → CDP attach), and multi-strategy table extraction.",
+      },
+    ],
+  },
+  {
+    title: "pyDataverseOps — Published Python SDK for Microsoft Dataverse",
+    org: "Personal",
+    period: "2024–2026",
+    role: "Open-Source Author",
+    featured: true,
+    iconHint: "Database",
+    description:
+      "Production-grade PyPI SDK for high-throughput Dataverse CRUD — thread-safe OAuth2 token lifecycle, OData v4, multipart $batch (1,000 ops), bulk Create/Update/Upsert/Delete, and a pandas-native interface.",
+    stack: ["Python", "pandas", "Microsoft Dataverse", "OData v4", "OAuth2", "PyPI"],
+    metric: "Published on PyPI",
+    link: {
+      href: "https://pypi.org/project/pyDataverseOps/",
+      label: "PyPI package",
+    },
+    highlights: [
+      {
+        title: "Three-tier write-performance ladder",
+        detail:
+          "Single-row, threaded fan-out, and true OData $batch multipart change-sets — pick throughput vs. simplicity per workload.",
+      },
+      {
+        title: "JWT-aware token refresh",
+        detail:
+          "Decodes token exp and refreshes five minutes ahead of expiry instead of blind re-fetch on every call.",
+      },
+      {
+        title: "pandas-native ergonomics",
+        detail:
+          "Bulk reads return DataFrames; bulk writes accept DataFrames with action columns for Create/Update/Upsert/Delete.",
+      },
+    ],
+  },
+  {
+    title: "SignalAnalytics Pipeline — Kayako Ticket Intelligence",
+    org: "Trilogy",
+    period: "2025",
+    role: "Backend Engineer",
+    iconHint: "BarChart3",
+    description:
+      "Production analytics pipeline enriching closed Kayako tickets with OpenAI — secret hardening, port/CORS alignment, and architecture documentation for ticket intelligence.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "OpenAI", "Kayako API"],
+    highlights: [
+      {
+        title: "Ticket enrichment pipeline",
+        detail: "Cron-driven ingestion with OpenAI analytics enrichment on closed support tickets.",
+      },
+      {
+        title: "Production hardening sprint",
+        detail: "Removed committed secrets, aligned ports/CORS, and documented architecture in two days.",
+      },
+    ],
+  },
+  {
+    title: "SupportInsight Dashboard — Customer Support Analytics Prototype",
+    org: "Trilogy",
+    period: "2025",
+    role: "Frontend Engineer",
+    iconHint: "BarChart3",
+    description:
+      "React SPA prototype for browsing support tickets with master–detail layout and an AI summary side panel.",
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui"],
+    highlights: [
+      {
+        title: "Master–detail ticket browser",
+        detail: "Filterable ticket list with inline AI-generated summary panel for quick triage.",
+      },
+    ],
+  },
+  {
+    title: "AdvocacyBridge — Bulk Challenge Ingestion for AdvocateHub",
+    org: "Trilogy",
+    period: "2025",
+    role: "Full-Stack Engineer",
+    iconHint: "Workflow",
+    description:
+      "B2B delivery tool for bulk-importing challenges into Influitive AdvocateHub — 3-step wizard, dual LLM providers, and idempotent publish with dry-run validation.",
+    stack: ["React", "FastAPI", "SQLite", "Turso", "Claude", "OpenAI", "Influitive API"],
+    metric: "~10.5k LOC",
+    highlights: [
+      {
+        title: "Idempotent Influitive publish",
+        detail: "Deterministic IDs and three-layer dedup so re-runs never double-publish challenges.",
+      },
+      {
+        title: "Dual-database portability",
+        detail: "SQLite locally and Turso libSQL for serverless — same codebase, swappable backend.",
+      },
+    ],
+  },
+  {
+    title: "QualitySignal Processor — Negative Top Box Survey Pipeline",
+    org: "Gigmo Solutions",
+    period: "2023–2024",
+    role: "Data Engineer",
+    iconHint: "Workflow",
+    description:
+      "Cron that processes NTB survey data from SharePoint, assigns quality auditors round-robin from Azure AD, and batch-uploads to Dataverse with Excel email reports.",
+    stack: ["Python", "SharePoint", "Microsoft Dataverse", "pandas", "SendGrid"],
+    metric: "3×/day cron",
+    highlights: [
+      {
+        title: "NTB case filtering",
+        detail: "Voice surveys rated 5 in Concierge/Business Enterprise LOBs routed to auditor queues.",
+      },
+    ],
+  },
+  {
+    title: "OpsPulse Reporter — Daily Headcount & KPI Broadcast",
+    org: "Gigmo Solutions",
+    period: "2023–2024",
+    role: "Data Engineer",
+    iconHint: "BarChart3",
+    description:
+      "Daily headcount report for Concierge English — matplotlib PNG tables uploaded to SharePoint and posted to Teams via Logic App webhook.",
+    stack: ["Python", "matplotlib", "SharePoint", "Microsoft Teams"],
+    highlights: [
+      {
+        title: "Visual KPI tables",
+        detail: "Renders pickups, closures, SSAT, and productivity metrics as shareable PNG tables.",
+      },
+    ],
+  },
+  {
+    title: "WorkforceGateway — Employee Onboarding & CRUD API",
+    org: "Gigmo Solutions",
+    period: "2023–2024",
+    role: "Backend Engineer",
+    iconHint: "Network",
+    description:
+      "PowerApps gateway bridging onboarding flows to GreytHR, Dataverse, Zendesk, and Azure AD — ~20 endpoints with dual-write employee lifecycle.",
+    stack: ["Python", "FastAPI", "GreytHR", "Dataverse", "Zendesk", "Azure AD"],
+    highlights: [
+      {
+        title: "Quad-system dual-write",
+        detail: "Unified create/update paths write consistently to GreytHR and Dataverse with Zendesk user sync.",
+      },
+    ],
+  },
+  {
+    title: "IncentivePreview Engine — Intermediate HR Score Reports",
+    org: "Gigmo Solutions",
+    period: "2023–2024",
+    role: "Backend Engineer",
+    iconHint: "Calculator",
+    description:
+      "Preview incentive scores before final HR payroll push — polls Dataverse, runs shared KPI math, emails CSV via Graph, with idempotent date tracking.",
+    stack: ["Python", "FastAPI", "Microsoft Dataverse", "Microsoft Graph"],
+    highlights: [
+      {
+        title: "Preview-before-commit",
+        detail: "HR reviews intermediate incentive CSV before triggering EnterprisePayroll Orchestrator.",
+      },
+    ],
+  },
+  {
+    title: "AttendanceSync Pipeline — Teramind & GreytHR Reconciliation",
+    org: "Gigmo Solutions",
+    period: "2023–2024",
+    role: "Data Engineer",
+    iconHint: "CalendarCheck",
+    description:
+      "3×/day cron promoting Teramind productivity data and reconciling GreytHR leave records into Dataverse attendance status.",
+    stack: ["Python", "Teramind API", "GreytHR", "Microsoft Dataverse"],
+    highlights: [
+      {
+        title: "Temp-to-main promotion",
+        detail: "Promotes harvested Teramind rows then reconciles against approved leave for Present/Leave/Half-day status.",
+      },
+    ],
+  },
+  {
+    title: "BiometricReconciler — Office Punch vs. Teramind Matcher",
+    org: "Gigmo Solutions",
+    period: "2023–2024",
+    role: "Data Engineer",
+    iconHint: "ScanSearch",
+    description:
+      "Reads office biometric XLS from SharePoint, matches employees by biometric ID, and rectifies against Teramind attendance records.",
+    stack: ["Python", "SharePoint", "Microsoft Dataverse", "pandas"],
+    highlights: [
+      {
+        title: "Cross-source attendance truth",
+        detail: "Merges physical punch data with remote productivity logs for unified attendance records.",
+      },
+    ],
+  },
+  {
+    title: "ProductivityHarvest — Teramind Shift Data Collector",
+    org: "Gigmo Solutions",
+    period: "2023–2024",
+    role: "Backend Engineer",
+    iconHint: "Workflow",
+    description:
+      "Tue–Sat cron waiting for Teramind BI sync, harvesting per-agent productivity, saving CSV to SharePoint, and posting to Dataverse temp tables.",
+    stack: ["Python", "Teramind API", "SharePoint", "Microsoft Dataverse"],
+    highlights: [
+      {
+        title: "BI-sync-aware polling",
+        detail: "Waits for Teramind BI state before querying per-shift agent productivity metrics.",
+      },
+    ],
+  },
+  {
+    title: "PayrollLedger Sync — GreytHR Salary Statement ETL",
+    org: "Gigmo Solutions",
+    period: "2023–2024",
+    role: "Backend Engineer",
+    iconHint: "Calculator",
+    description:
+      "Fetches GreytHR salary statements for current and prior month, diffs components, and pushes changes to Dataverse with optional attendance trigger.",
+    stack: ["Python", "FastAPI", "GreytHR", "Microsoft Dataverse"],
+    highlights: [
+      {
+        title: "Month-over-month diff",
+        detail: "Component-level salary diffs written to Dataverse for audit and downstream payroll flows.",
+      },
+    ],
+  },
+  {
+    title: "FinanceLedger — India Banking Reconciliation App",
+    org: "Personal",
+    period: "2024–2026",
+    role: "Full-Stack Engineer",
+    iconHint: "Calculator",
+    description:
+      "Personal finance app with HDFC/ICICI parsers, four-layer categorization (rules → learned → AI), and dual pandas/DuckDB analytics engines.",
+    stack: ["FastAPI", "React", "PostgreSQL", "DuckDB", "Pandas", "OpenAI"],
+    highlights: [
+      {
+        title: "India-specific parsers",
+        detail: "Custom HDFC CSV and ICICI XLS parsers with UPI merchant normalization.",
+      },
+      {
+        title: "Dual analytics path",
+        detail: "Legacy SQLAlchemy/pandas and DuckDB-accelerated engines with byte-identical contracts.",
+      },
+    ],
+  },
+  {
+    title: "MailCraft API — AI Email Generation Service",
+    org: "Personal",
+    period: "2024–2026",
+    role: "Backend Engineer",
+    iconHint: "MailPlus",
+    description:
+      "Multi-tenant FastAPI service drafting customer-service emails via Groq/OpenAI with template randomization and parallel usage metering.",
+    stack: ["FastAPI", "MongoDB", "Groq", "OpenAI", "Docker"],
+    highlights: [
+      {
+        title: "Dual LLM routing",
+        detail: "OpenAI when org supplies BYOK key; Groq as default with asyncio.gather latency optimization.",
+      },
+    ],
+  },
+  {
+    title: "CommunityForge — AI Practitioner Community Platform",
+    org: "Personal",
+    period: "2024–2026",
+    role: "Full-Stack Engineer",
+    iconHint: "Users",
+    description:
+      "Reddit-inspired full-stack community — subforums, posts, polls, karma, achievements, global search, and media pipeline on FastAPI + React 19.",
+    stack: ["FastAPI", "React", "PostgreSQL", "Redis", "SQLAlchemy 2", "TanStack Query"],
+    highlights: [
+      {
+        title: "Gamification layer",
+        detail: "Karma, achievements, leaderboards, and moderator/admin role gates on async SQLAlchemy 2.",
+      },
+    ],
+  },
+  {
+    title: "PRInsight Bot — CI PR Summary Automation",
+    org: "Personal",
+    period: "2024",
+    role: "Automation Engineer",
+    iconHint: "NotebookText",
+    description:
+      "GitHub Actions workflow generating structured PR summaries via Groq/xAI with paginated diff ingestion and in-memory context window.",
+    stack: ["Python", "Groq API", "GitHub API", "GitHub Actions"],
+    highlights: [
+      {
+        title: "Multi-provider LLM summaries",
+        detail: "Groq patch-level and xAI metadata-only implementations with rate-limit backoff.",
+      },
+    ],
+  },
+  {
+    title: "LocalModelBridge — Cursor Ollama Proxy Extension",
+    org: "Personal",
+    period: "2024–2026",
+    role: "Platform Engineer",
+    iconHint: "Network",
+    description:
+      "VS Code extension running a hardened OpenAI-compatible Ollama proxy with cloudflared tunnels, tool-call repair, and 330+ Vitest cases.",
+    stack: ["TypeScript", "Node.js", "Ollama", "cloudflared", "VS Code Extension API"],
+    metric: "330+ tests · zero prod deps",
+    highlights: [
+      {
+        title: "Protocol translation",
+        detail: "Ollama /v1 → native /api/chat with streaming SSE buffering detection and tool-call JSON repair.",
+      },
+    ],
+  },
+  {
+    title: "LinkedInPulse — AI Content Discovery & Auto-Poster",
+    org: "Personal",
+    period: "2024–2026",
+    role: "Full-Stack Engineer",
+    iconHint: "Workflow",
+    description:
+      "Multi-tenant app discovering AI/tech content from six sources, ranking with heuristics + LLM, drafting LinkedIn posts, and publishing on schedule.",
+    stack: ["Python", "FastAPI", "React", "PostgreSQL", "OpenAI", "LinkedIn API"],
+    metric: "340 pytest cases",
+    highlights: [
+      {
+        title: "Plugin source adapters",
+        detail: "Medium RSS, Reddit, Hacker News, and vendor newsrooms via swappable SourceAdapter pattern.",
+      },
+      {
+        title: "Exactly-once job claiming",
+        detail: "Concurrent worker tests ensure scheduled posts dispatch without duplicate publishes.",
+      },
+    ],
+  },
 ]
 
 // Each experience owns the projects shipped under that company. Projects are
@@ -1225,7 +1888,14 @@ export const projects: Project[] = [
 // showcase still reads the flat list, the Experience section reads this).
 export const experiencesWithProjects: Experience[] = experiences.map((exp) => ({
   ...exp,
-  projects: projects.filter((project) => project.org === exp.company),
+  projects: displayProjects(projects.filter((project) => project.org === exp.company)),
+}))
+
+/** Deep-link targets for each experience card on the home page. */
+export const experienceNavItems = experiences.map((exp) => ({
+  label: exp.company,
+  href: `#${exp.anchor}`,
+  ariaLabel: `Go to ${exp.company} experience`,
 }))
 
 export type SkillGroup = {
@@ -1276,6 +1946,7 @@ export const skillGroups: SkillGroup[] = [
       "Microsoft Dataverse",
       "Redis",
       "Prisma",
+      "DuckDB",
       "Weaviate",
       "Power BI",
       "ETL / Pipelines",
@@ -1308,6 +1979,8 @@ export const skillGroups: SkillGroup[] = [
       "Microsoft Teams",
       "SharePoint SPFx",
       "PowerShell",
+      "Playwright",
+      "WebSockets",
     ],
   },
   {

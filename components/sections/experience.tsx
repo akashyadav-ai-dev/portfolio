@@ -36,13 +36,17 @@ function ExperienceCard({
       title: project.title,
       description: project.description,
       meta: project.metric,
+      featured: project.featured,
       icon: <Icon className="size-4" aria-hidden="true" />,
       onReadMore: () => onReadMore(project),
     }
   })
 
   return (
-    <article className="rounded-3xl border border-border bg-card p-6 ring-1 ring-foreground/10 shadow-sm transition-all duration-300 hover:ring-foreground/20 hover:shadow-md motion-safe:hover:-translate-y-0.5 sm:p-8">
+    <article
+      id={exp.anchor}
+      className="scroll-mt-24 rounded-3xl border border-border bg-card p-6 ring-1 ring-foreground/10 shadow-sm transition-all duration-300 hover:ring-foreground/20 hover:shadow-md motion-safe:hover:-translate-y-0.5 target:border-amber-500/40 target:ring-amber-500/35 sm:p-8"
+    >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex flex-col gap-1.5">
@@ -153,6 +157,16 @@ function ExperienceCard({
   )
 }
 
+const EXPERIENCE_ANCHORS = new Set(
+  experiencesWithProjects.map((exp) => exp.anchor)
+)
+
+function scrollToExperienceAnchor(anchor: string, behavior: ScrollBehavior = "smooth") {
+  const el = document.getElementById(anchor)
+  if (!el) return
+  el.scrollIntoView({ behavior, block: "start" })
+}
+
 export function Experience() {
   const [selected, setSelected] = React.useState<Project | null>(null)
   const [open, setOpen] = React.useState(false)
@@ -160,6 +174,31 @@ export function Experience() {
   const handleReadMore = React.useCallback((project: Project) => {
     setSelected(project)
     setOpen(true)
+  }, [])
+
+  React.useEffect(() => {
+    const syncHash = (behavior: ScrollBehavior = "smooth") => {
+      const anchor = window.location.hash.replace(/^#/, "")
+      if (!EXPERIENCE_ANCHORS.has(anchor)) return
+      scrollToExperienceAnchor(anchor, behavior)
+    }
+
+    const onHashChange = () => syncHash("smooth")
+    window.addEventListener("hashchange", onHashChange)
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+    const splashDelay = prefersReduced ? 750 : 2050
+    const initialTimer = window.setTimeout(
+      () => syncHash(prefersReduced ? "auto" : "smooth"),
+      splashDelay
+    )
+
+    return () => {
+      window.removeEventListener("hashchange", onHashChange)
+      window.clearTimeout(initialTimer)
+    }
   }, [])
 
   return (
