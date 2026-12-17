@@ -9,7 +9,7 @@ export const profile = {
   experienceYears: "5+ years",
   connections: "500+ connections · 4,800+ followers",
   siteUrl: "https://akashyadav-ai-dev.github.io/portfolio",
-  linkedin: "https://www.linkedin.com/in/akash-yadav-b29915230/",
+  linkedin: "https://www.linkedin.com/in/yadav-akash-/",
   email: "",
   github: "https://github.com/akashyadav-ai-dev",
   resumeUrl: "",
